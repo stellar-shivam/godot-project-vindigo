@@ -1,0 +1,399 @@
+[gd_scene load_steps=17 format=3 uid="uid://2u7g20ax43xv"]
+
+[ext_resource type="Script" uid="uid://bet31dtrv4vtm" path="res://addons/virtual_joystick/virtual_joystick_instantiator.gd" id="1_onfsl"]
+[ext_resource type="Texture2D" uid="uid://e1s2vfgkxxm" path="res://texture/ui_master_atlas.png" id="2_4auga"]
+[ext_resource type="Script" uid="uid://l6jmnt46xodi" path="res://script/ui/settings_menu.gd" id="3_kee8w"]
+[ext_resource type="FontFile" uid="uid://c1qqyvhll3m61" path="res://font/Exo-Bold.ttf" id="5_ytdjg"]
+[ext_resource type="FontFile" uid="uid://cwyvva6j3wdpd" path="res://font/Exo-Regular.ttf" id="6_ajaei"]
+[ext_resource type="Script" uid="uid://btyimrk3lxeg7" path="res://script/ui/text_1.gd" id="7_0oc5v"]
+[ext_resource type="Script" uid="uid://ccjt6ya3t6w70" path="res://script/ui/dialogue.gd" id="8_vqisl"]
+[ext_resource type="Script" uid="uid://c4v504be8l8u4" path="res://script/ui/dev_console.gd" id="9_devcon"]
+[ext_resource type="Script" uid="uid://bynx1yv8unvlj" path="res://script/ui/survival_hud.gd" id="10_hud"]
+[ext_resource type="Script" uid="uid://c2eedm8ylqaq6" path="res://script/ui/hotbar_ui.gd" id="11_hotbar"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ipsn"]
+atlas = ExtResource("2_4auga")
+region = Rect2(384, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j2m3p"]
+atlas = ExtResource("2_4auga")
+region = Rect2(512, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4auga"]
+atlas = ExtResource("2_4auga")
+region = Rect2(640, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vgdfm"]
+atlas = ExtResource("2_4auga")
+region = Rect2(768, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d87ij"]
+atlas = ExtResource("2_4auga")
+region = Rect2(896, 0, 128, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_close"]
+atlas = ExtResource("2_4auga")
+region = Rect2(0, 256, 128, 128)
+filter_clip = true
+
+[node name="CanvasLayer" type="CanvasLayer"]
+
+[node name="SurvivalHUD" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("10_hud")
+
+[node name="DevConsole" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("9_devcon")
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Joystick" type="Control" parent="UI"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -267.0
+offset_right = 277.0
+grow_vertical = 0
+script = ExtResource("1_onfsl")
+metadata/_custom_type_script = "uid://bet31dtrv4vtm"
+
+[node name="FlashlightToggle" type="Control" parent="UI"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="FlashlightToggleButton" type="TouchScreenButton" parent="UI/FlashlightToggle"]
+position = Vector2(-203.99998, -236.99998)
+scale = Vector2(0.68, 0.68)
+texture_normal = SubResource("AtlasTexture_1ipsn")
+
+[node name="SprintToggle" type="Control" parent="UI"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="SprintToggleButton" type="TouchScreenButton" parent="UI/SprintToggle"]
+position = Vector2(776, -206)
+scale = Vector2(0.68, 0.68)
+texture_normal = SubResource("AtlasTexture_j2m3p")
+
+[node name="CrouchToggle" type="Control" parent="UI"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="CrouchToggleButton" type="TouchScreenButton" parent="UI/CrouchToggle"]
+position = Vector2(-284, -110)
+scale = Vector2(0.68, 0.68)
+texture_normal = SubResource("AtlasTexture_4auga")
+
+[node name="Jump" type="Control" parent="UI"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 106.0
+offset_top = -77.0
+offset_right = 146.0
+offset_bottom = -37.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(1.1999952, 1.1999952)
+mouse_filter = 2
+
+[node name="JumpButton" type="TouchScreenButton" parent="UI/Jump"]
+position = Vector2(-194.16745, -148.33392)
+scale = Vector2(0.68, 0.68)
+texture_normal = SubResource("AtlasTexture_vgdfm")
+
+[node name="Settings" type="Control" parent="UI"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -62.0
+offset_top = 12.0
+offset_right = -14.0
+offset_bottom = 60.0
+grow_horizontal = 0
+mouse_filter = 1
+
+[node name="SettingsButton" type="TouchScreenButton" parent="UI/Settings"]
+position = Vector2(-41.00003, 0)
+scale = Vector2(0.55, 0.55)
+texture_normal = SubResource("AtlasTexture_d87ij")
+
+[node name="Hotbar" type="Control" parent="UI"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -168.0
+offset_top = -124.0
+offset_right = 168.0
+offset_bottom = -78.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("11_hotbar")
+
+[node name="SettingAnchor" type="Control" parent="UI"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -245.0
+offset_top = -195.0
+offset_right = 245.0
+offset_bottom = 195.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="SettingsMenu" type="TextureRect" parent="UI/SettingAnchor"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("3_kee8w")
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/SettingAnchor/SettingsMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 18
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/SettingAnchor/SettingsMenu/MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ShadowToggle" type="Button" parent="UI/SettingAnchor/SettingsMenu/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Quality Preset: High"
+
+[node name="FpsCapToggle" type="Button" parent="UI/SettingAnchor/SettingsMenu/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "FPS Cap: 144"
+
+[node name="SensiSlider" type="HBoxContainer" parent="UI/SettingAnchor/SettingsMenu/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/SettingAnchor/SettingsMenu/MarginContainer/VBoxContainer/SensiSlider"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Sensitivity"
+
+[node name="HSlider" type="HSlider" parent="UI/SettingAnchor/SettingsMenu/MarginContainer/VBoxContainer/SensiSlider"]
+custom_minimum_size = Vector2(240, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.01
+max_value = 0.1
+step = 0.001
+value = 0.01
+
+[node name="SoundSlider" type="HBoxContainer" parent="UI/SettingAnchor/SettingsMenu/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/SettingAnchor/SettingsMenu/MarginContainer/VBoxContainer/SoundSlider"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Sound"
+
+[node name="HSlider" type="HSlider" parent="UI/SettingAnchor/SettingsMenu/MarginContainer/VBoxContainer/SoundSlider"]
+custom_minimum_size = Vector2(240, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 0.5
+
+[node name="ResSlider" type="HBoxContainer" parent="UI/SettingAnchor/SettingsMenu/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/SettingAnchor/SettingsMenu/MarginContainer/VBoxContainer/ResSlider"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Resolution"
+
+[node name="HSlider" type="HSlider" parent="UI/SettingAnchor/SettingsMenu/MarginContainer/VBoxContainer/ResSlider"]
+custom_minimum_size = Vector2(240, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="VisibilitySlider" type="HBoxContainer" parent="UI/SettingAnchor/SettingsMenu/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/SettingAnchor/SettingsMenu/MarginContainer/VBoxContainer/VisibilitySlider"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Visibility"
+
+[node name="HSlider" type="HSlider" parent="UI/SettingAnchor/SettingsMenu/MarginContainer/VBoxContainer/VisibilitySlider"]
+custom_minimum_size = Vector2(240, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.55
+max_value = 1.45
+step = 0.05
+value = 1.0
+
+[node name="Debug_Button" type="Button" parent="UI/SettingAnchor/SettingsMenu/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Toggle Performance Stats"
+
+[node name="Quit_Button" type="Button" parent="UI/SettingAnchor/SettingsMenu/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Quit Game"
+
+[node name="CloseSettings" type="TextureButton" parent="UI/SettingAnchor/SettingsMenu"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -22.0
+offset_top = -12.0
+offset_right = 106.0
+offset_bottom = 116.0
+grow_horizontal = 0
+scale = Vector2(0.35, 0.35)
+texture_normal = SubResource("AtlasTexture_close")
+
+[node name="TextOverlay" type="Control" parent="UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dialogue" type="Label" parent="UI/TextOverlay"]
+z_index = 10
+z_as_relative = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -175.0
+offset_top = -250.0
+offset_right = 175.0
+offset_bottom = -224.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.27058825)
+theme_override_fonts/font = ExtResource("6_ajaei")
+theme_override_font_sizes/font_size = 15
+text = "Bundle full (7 / 7 sticks)"
+horizontal_alignment = 1
+script = ExtResource("8_vqisl")
+
+[node name="Text1" type="Label" parent="UI/TextOverlay"]
+z_index = 10
+z_as_relative = false
+layout_mode = 0
+offset_left = 20.0
+offset_top = 14.0
+offset_right = 190.0
+offset_bottom = 44.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.27058825)
+theme_override_fonts/font = ExtResource("6_ajaei")
+theme_override_font_sizes/font_size = 14
+text = "Sticks  0 / 7"
+script = ExtResource("7_0oc5v")
+
+[node name="Objective" type="Label" parent="UI/TextOverlay"]
+z_index = 10
+z_as_relative = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -120.0
+offset_top = 14.0
+offset_right = 120.0
+offset_bottom = 50.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("5_ytdjg")
+theme_override_font_sizes/font_size = 21
+text = "Explore the forest"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="UI/FlashlightToggle/FlashlightToggleButton" to="UI/SettingAnchor/SettingsMenu" method="_on_flashlight_toggle_button_pressed"]
+[connection signal="pressed" from="UI/SprintToggle/SprintToggleButton" to="UI/SettingAnchor/SettingsMenu" method="_on_sprint_toggle_button_pressed"]
+[connection signal="pressed" from="UI/CrouchToggle/CrouchToggleButton" to="UI/SettingAnchor/SettingsMenu" method="_on_crouch_toggle_button_pressed"]
+[connection signal="pressed" from="UI/Jump/JumpButton" to="UI/SettingAnchor/SettingsMenu" method="_on_jump_button_pressed"]
+[connection signal="pressed" from="UI/Settings/SettingsButton" to="UI/SettingAnchor/SettingsMenu" method="_on_settings_button_pressed"]
+[connection signal="pressed" from="UI/SettingAnchor/SettingsMenu/MarginContainer/VBoxContainer/Debug_Button" to="UI/SettingAnchor/SettingsMenu" method="_on_debug_button_pressed"]
+[connection signal="pressed" from="UI/SettingAnchor/SettingsMenu/MarginContainer/VBoxContainer/Quit_Button" to="UI/SettingAnchor/SettingsMenu" method="_on_quit_button_pressed"]
+[connection signal="pressed" from="UI/SettingAnchor/SettingsMenu/CloseSettings" to="UI/SettingAnchor/SettingsMenu" method="_on_close_settings_pressed"]

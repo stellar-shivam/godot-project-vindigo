@@ -1,0 +1,42 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://mat_collectable_shared"]
+
+[ext_resource type="Shader" uid="uid://cug32o5bb1hr1" path="res://shaders/vindigo_max.gdshader" id="1_vmax"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_vmax")
+shader_parameter/saturation_day = 1.15
+shader_parameter/saturation_night = 1.1
+shader_parameter/brightness = 1.04
+shader_parameter/sky_fill = 0.45
+shader_parameter/shade_floor = 0.0
+shader_parameter/base_darkness = 1.0
+shader_parameter/base_height = 1.5
+shader_parameter/contact_ao_strength = 0.34
+shader_parameter/contact_ao_mode = 2
+shader_parameter/foundation_ao_strength = 0.0
+shader_parameter/edge_ao_strength = 0.0
+shader_parameter/under_mildew_strength = 0.0
+shader_parameter/sway_height = 6.0
+shader_parameter/sway_amount = 0.0
+shader_parameter/sway_speed = 0.9
+shader_parameter/cull_mode = 0
+shader_parameter/enable_sss = false
+shader_parameter/enable_blaze = false
+shader_parameter/enable_wet_film = true
+shader_parameter/enable_puddles = false
+shader_parameter/pickup_glow = true
+shader_parameter/highlight_mode = 5
+shader_parameter/glow_speed = 2.0
+shader_parameter/glow_intensity = 0.25
+shader_parameter/wet_top_darken = 0.42
+shader_parameter/wet_side_darken = 0.16
+shader_parameter/mist_strength = 0.5
+shader_parameter/mist_top_y = 2.0
+shader_parameter/mist_depth = 3.0
+shader_parameter/mist_patchiness = 0.4
+shader_parameter/cloud_shadow_strength = 0.62
+shader_parameter/cloud_shadow_coverage = 0.45
+shader_parameter/cloud_shadow_scale = 1.0
+shader_parameter/cloud_shadow_speed = 0.355
+

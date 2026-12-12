@@ -1,0 +1,90 @@
+[gd_scene load_steps=5 format=3 uid="uid://b3tvxobbenlc5"]
+
+[ext_resource type="Texture2D" uid="uid://e1s2vfgkxxm" path="res://texture/ui_master_atlas.png" id="1_atlas"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j4d6w"]
+atlas = ExtResource("1_atlas")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1f2x3"]
+atlas = ExtResource("1_atlas")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tellh"]
+atlas = ExtResource("1_atlas")
+region = Rect2(768, 0, 256, 256)
+
+[node name="UI-new" type="CanvasLayer"]
+
+[node name="HUD" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="HUD"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 438.0
+offset_right = 214.0
+offset_bottom = 618.0
+texture = SubResource("AtlasTexture_j4d6w")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="TextureRect2" type="TouchScreenButton" parent="HUD/TextureRect"]
+position = Vector2(24, 28.000004)
+scale = Vector2(0.5, 0.5)
+texture_normal = SubResource("AtlasTexture_1f2x3")
+
+[node name="Control" type="Control" parent="HUD"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect3" type="TouchScreenButton" parent="HUD/Control"]
+position = Vector2(881, 336)
+scale = Vector2(0.5234377, 0.5234377)
+texture_normal = SubResource("AtlasTexture_tellh")
+
+[node name="Control2" type="Control" parent="HUD"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect3" type="TouchScreenButton" parent="HUD/Control2"]
+position = Vector2(881, 336)
+scale = Vector2(0.5234377, 0.5234377)
+texture_normal = SubResource("AtlasTexture_tellh")
+
+[node name="Control3" type="Control" parent="HUD"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect3" type="TouchScreenButton" parent="HUD/Control3"]
+position = Vector2(881, 336)
+scale = Vector2(0.5234377, 0.5234377)
+texture_normal = SubResource("AtlasTexture_tellh")
+
+[node name="Control4" type="Control" parent="HUD"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect3" type="TouchScreenButton" parent="HUD/Control4"]
+position = Vector2(881, 336)
+scale = Vector2(0.5234377, 0.5234377)
+texture_normal = SubResource("AtlasTexture_tellh")
+
+[node name="Control5" type="Control" parent="HUD"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect3" type="TouchScreenButton" parent="HUD/Control5"]
+position = Vector2(881, 336)
+scale = Vector2(0.5234377, 0.5234377)
+texture_normal = SubResource("AtlasTexture_tellh")
