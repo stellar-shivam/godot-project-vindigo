@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://v5sd7yrel4jk"]
+
+[ext_resource type="Script" uid="uid://to517ps52o8b" path="res://script/world/stick_new.gd" id="1_1n578"]
+
+[node name="stick_new" type="Node3D"]
+script = ExtResource("1_1n578")
+obstacle_groups = PackedStringArray("game_obj")
+obstacle_name_prefixes = PackedStringArray("Platform", "Prop")

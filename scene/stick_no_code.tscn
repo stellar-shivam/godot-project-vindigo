@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://cftre7vw7xal0"]
+
+[ext_resource type="ArrayMesh" uid="uid://b15b03dxcs8b" path="res://models/game_ready/stick_onhand.tres" id="2_e42pp"]
+
+[node name="Stick" type="Node3D"]
+transform = Transform3D(0.007020164, 0, -0.47994867, 0, 0.48, 0, 0.47994867, 0, 0.007020164, 0, 0, 0)
+
+[node name="Stick_no_code" type="MeshInstance3D" parent="."]
+transform = Transform3D(-6.890718e-08, 6.415557e-08, -1.6786135, 1.5764126, -6.4155564e-08, -7.337453e-08, -6.8907184e-08, -1.4677082, -7.337453e-08, 1.1984389, 0.18952721, -0.2887928)
+mesh = ExtResource("2_e42pp")

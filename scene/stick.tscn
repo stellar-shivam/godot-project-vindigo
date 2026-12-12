@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3 uid="uid://dicqvhii1jrsx"]
+
+[ext_resource type="Script" uid="uid://cvi0kv8xqxrbl" path="res://script/world/stick.gd" id="1_21hq2"]
+[ext_resource type="Shader" path="res://shaders/vindigo_max.gdshader" id="2_762y7"]
+[ext_resource type="ArrayMesh" uid="uid://b15b03dxcs8b" path="res://models/game_ready/stick_onhand.tres" id="4_762y7"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_b60pj"]
+radius = 1.0517719
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lceql"]
+render_priority = 0
+shader = ExtResource("2_762y7")
+shader_parameter/saturation_day = 1.1
+shader_parameter/saturation_night = 1.1
+shader_parameter/brightness = 1.0
+shader_parameter/sky_fill = 0.45
+shader_parameter/shade_floor = 0.0
+shader_parameter/contact_ao_strength = 0.34
+shader_parameter/contact_ao_mode = 2
+shader_parameter/enable_wet_film = true
+shader_parameter/pickup_glow = true
+shader_parameter/glow_speed = 2.0
+shader_parameter/glow_intensity = 0.25
+shader_parameter/wet_top_darken = 0.42
+shader_parameter/wet_side_darken = 0.16
+
+[node name="Stick" type="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 0.99900275, -0.044648126, 0, 0.044648126, 0.99900275, 0, 0, 0)
+script = ExtResource("1_21hq2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_b60pj")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5967308, -1.343433, -2.7764164e-09, 1.3408321, 0.5955754, 0.09143147, -0.0835592, -0.037115615, 1.4671543, -0.4699371, 0.26655215, -1.035964)
+material_override = SubResource("ShaderMaterial_lceql")
+mesh = ExtResource("4_762y7")

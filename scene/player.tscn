@@ -1,0 +1,89 @@
+[gd_scene load_steps=8 format=3 uid="uid://dfdopdcq0wv4m"]
+
+[ext_resource type="Script" uid="uid://478rgvj6w6c5" path="res://script/player/player.gd" id="1_x4w5f"]
+[ext_resource type="Shader" uid="uid://cug32o5bb1hr1" path="res://shaders/vindigo_max.gdshader" id="2_vmax"]
+[ext_resource type="ArrayMesh" uid="uid://b15b03dxcs8b" path="res://models/game_ready/stick_onhand.tres" id="3_stkoh"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_x4w5f"]
+radial_segments = 4
+rings = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hand_stick"]
+render_priority = 0
+shader = ExtResource("2_vmax")
+shader_parameter/saturation_day = 1.1
+shader_parameter/saturation_night = 0.605
+shader_parameter/brightness = 1.0
+shader_parameter/sky_fill = 0.45
+shader_parameter/shade_floor = 0.0
+shader_parameter/base_darkness = 1.0
+shader_parameter/base_height = 1.5
+shader_parameter/contact_ao_strength = 0.0
+shader_parameter/contact_ao_mode = 0
+shader_parameter/foundation_ao_strength = 0.0
+shader_parameter/edge_ao_strength = 0.0
+shader_parameter/under_mildew_strength = 0.0
+shader_parameter/sway_height = 6.0
+shader_parameter/sway_amount = 0.0
+shader_parameter/sway_speed = 0.9
+shader_parameter/cull_mode = 0
+shader_parameter/enable_sss = false
+shader_parameter/enable_blaze = false
+shader_parameter/enable_wet_film = true
+shader_parameter/enable_puddles = false
+shader_parameter/pickup_glow = false
+shader_parameter/glow_speed = 2.0
+shader_parameter/glow_intensity = 0.25
+shader_parameter/wet_top_darken = 0.38
+shader_parameter/wet_side_darken = 0.16
+shader_parameter/mist_strength = 0.5
+shader_parameter/mist_top_y = 2.0
+shader_parameter/mist_depth = 3.0
+shader_parameter/mist_patchiness = 0.4
+shader_parameter/cloud_shadow_strength = 0.62
+shader_parameter/cloud_shadow_coverage = 0.45
+shader_parameter/cloud_shadow_scale = 1.0
+shader_parameter/cloud_shadow_speed = 0.355
+
+[sub_resource type="MultiMesh" id="MultiMesh_hand_sticks"]
+transform_format = 1
+instance_count = 7
+visible_instance_count = 0
+mesh = ExtResource("3_stkoh")
+buffer = PackedFloat32Array(3.2588172e-08, 0.7044246, -0.011784107, -0.197473, 0.75667804, -3.079467e-08, -3.5219774e-08, -0.11211439, -3.355565e-08, -0.010303521, -0.8056483, 0.48219782, 3.2588172e-08, 0.7044246, -0.011784107, -0.197473, 0.75667804, -3.079467e-08, -3.5219774e-08, 0.046660583, -3.355565e-08, -0.010303521, -0.8056483, 0.48219782, 3.2588172e-08, 0.7044246, -0.011784107, -0.11640436, 0.75667804, -3.079467e-08, -3.5219774e-08, -0.11211439, -3.355565e-08, -0.010303521, -0.8056483, 0.48219782, 3.2588172e-08, 0.7044246, -0.011784107, -0.29557762, 0.75667804, -3.079467e-08, -3.5219774e-08, -0.11211439, -3.355565e-08, -0.010303521, -0.8056483, 0.48219782, 3.2588172e-08, 0.7044246, -0.011784107, -0.12533976, 0.75667804, -3.079467e-08, -3.5219774e-08, -0.02322002, -3.355565e-08, -0.010303521, -0.8056483, 0.48219782, 3.3148677e-08, 0.7044981, 0.0017859974, -0.29949883, 0.756678, -3.0794666e-08, -3.521977e-08, 0.022257958, -3.300205e-08, 0.0015616001, -0.8057324, 0.4845925, -0.17091873, 0.66564906, -0.19106238, -0.038646996, 0.7360811, 0.16323686, -0.0027307747, 0.15839167, 0.039151866, -0.16304885, -0.78274876, 0.44050103)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x4w5f"]
+radius = 0.44
+
+[node name="Player" type="CharacterBody3D" groups=["player"]]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_x4w5f")
+camera_smooth_speed = 22.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_x4w5f")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.69327986, 0)
+fov = 70.0
+far = 40.0
+
+[node name="HandStack" type="Node3D" parent="Camera3D"]
+
+[node name="HandSticksMMI" type="MultiMeshInstance3D" parent="Camera3D/HandStack"]
+material_override = SubResource("ShaderMaterial_hand_stick")
+cast_shadow = 0
+custom_aabb = AABB(-0.627994, -0.257039, -0.624845, 0.617019, 0.47413, 1.09155)
+gi_mode = 0
+multimesh = SubResource("MultiMesh_hand_sticks")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7360891, 0)
+light_energy = 18.0
+spot_range = 26.0
+spot_angle = 35.0
+spot_angle_attenuation = 1.35
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_x4w5f")
