@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://dibihpf54s5gj"]
+
+[ext_resource type="PackedScene" uid="uid://bope2c65todw8" path="res://models-new/grass-lod0.glb" id="1_jocty"]
+[ext_resource type="Script" uid="uid://2orqf83lce2t" path="res://script/tools/mesh_combiner.gd" id="2_geha5"]
+
+[node name="grass-lod0" instance=ExtResource("1_jocty")]
+script = ExtResource("2_geha5")
+save_path = "res://models-new/game-ready/grass-lod0.tres"
