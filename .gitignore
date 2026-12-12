@@ -1,0 +1,14 @@
+# Godot 4+ specific ignores
+.godot/
+android/build/
+.import/
+bin/
+builds/
+export_presets.cfg
+.antig_cache/
+*.apk
+*.idsig
+*.exe
+*.pck
+*.zip
+*.tmp

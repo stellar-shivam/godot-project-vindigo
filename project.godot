@@ -1,0 +1,296 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Project Vindigo Attempt 2"
+run/main_scene="res://scene/main.tscn"
+config/features=PackedStringArray("4.5", "Mobile")
+run/max_fps=144
+config/icon="res://texture/icon.svg"
+
+[autoload]
+
+ItemManager="*res://script/items/item_manager.gd"
+LivePatcher="*res://script/core/live_patcher.gd"
+NetworkManager="*res://script/core/network_manager.gd"
+FpsCounter="*res://script/ui/fps_counter.gd"
+AutoQuality="*res://script/core/auto_quality.gd"
+MCPRuntimeServer="*res://addons/godot_mcp_toolkit/runtime/mcp_runtime_server.gd"
+
+[display]
+
+window/size/mode=2
+window/frame_pacing/android/enable_frame_pacing=false
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+window/vsync/vsync_mode=0
+window/size/mode.mobile=3
+window/size/mode.android=3
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/IVX_VertexColorImportSwapper/plugin.cfg", "res://addons/godot_mcp_toolkit/plugin.cfg", "res://addons/polygon_counter/plugin.cfg", "res://addons/terrain_3d/plugin.cfg", "res://addons/terrain_path_painter/plugin.cfg", "res://addons/virtual_joystick/plugin.cfg")
+
+[global_group]
+
+game_obj=""
+player=""
+local_player=""
+
+[input]
+
+ui_left={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":4194319,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+, Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":0,"button_index":13,"pressure":0.0,"pressed":false,"script":null)
+, Object(InputEventJoypadMotion,"resource_local_to_scene":false,"resource_name":"","device":0,"axis":0,"axis_value":-1.0,"script":null)
+, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":65,"key_label":0,"unicode":97,"location":0,"echo":false,"script":null)
+]
+}
+ui_right={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":4194321,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+, Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":0,"button_index":14,"pressure":0.0,"pressed":false,"script":null)
+, Object(InputEventJoypadMotion,"resource_local_to_scene":false,"resource_name":"","device":0,"axis":0,"axis_value":1.0,"script":null)
+, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":68,"key_label":0,"unicode":100,"location":0,"echo":false,"script":null)
+]
+}
+ui_up={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":4194320,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+, Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":0,"button_index":11,"pressure":0.0,"pressed":false,"script":null)
+, Object(InputEventJoypadMotion,"resource_local_to_scene":false,"resource_name":"","device":0,"axis":1,"axis_value":-1.0,"script":null)
+, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":87,"key_label":0,"unicode":119,"location":0,"echo":false,"script":null)
+]
+}
+ui_down={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":4194322,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+, Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":0,"button_index":12,"pressure":0.0,"pressed":false,"script":null)
+, Object(InputEventJoypadMotion,"resource_local_to_scene":false,"resource_name":"","device":0,"axis":1,"axis_value":1.0,"script":null)
+, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":83,"key_label":0,"unicode":115,"location":0,"echo":false,"script":null)
+]
+}
+sprint={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194325,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+toggle_flashlight={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":70,"key_label":0,"unicode":102,"location":0,"echo":false,"script":null)
+]
+}
+ui_hamper={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194326,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+crouch={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":67,"key_label":0,"unicode":99,"location":0,"echo":false,"script":null)
+]
+}
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[mcp_toolkit]
+
+updates/check_for_updates=false
+
+[physics]
+
+common/physics_ticks_per_second=50
+common/physics_interpolation=true
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+lights_and_shadows/directional_shadow/size=1024
+lights_and_shadows/directional_shadow/size.mobile=1024
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=1
+
+[shader_globals]
+
+global_ambient_color={
+"type": "color",
+"value": Color(0.714664, 0.68884975, 0.53333, 1)
+}
+global_fog_color={
+"type": "color",
+"value": Color(0, 0, 0, 1)
+}
+global_sky_top_color={
+"type": "color",
+"value": Color(0.4842366, 0.6495276, 0.9984012, 1)
+}
+global_albedo_texture={
+"type": "sampler2D",
+"value": "res://texture/models_color-pallete-real.png"
+}
+global_weather={
+"type": "vec4",
+"value": Vector4(0, 0, 0.25, 0)
+}
+global_wind={
+"type": "vec4",
+"value": Vector4(0.86, 0.51, 0, 0)
+}
+global_sun_dir={
+"type": "vec4",
+"value": Vector4(0.5, 0.7, 0.5, 0.4)
+}
+global_rtx_strength={
+"type": "float",
+"value": 1.0
+}
+global_gi_map={
+"type": "sampler2D",
+"value": "res://texture/terrain_gi_map.png"
+}
+global_gi_bounds={
+"type": "vec4",
+"value": Vector4(-160, -160, 0.0026041667, 0.0026041667)
+}
+global_cloud_uv={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+global_cloud_noise={
+"type": "sampler2D",
+"value": "res://texture/cloud_noise.png"
+}
+global_sun_color={
+"type": "vec4",
+"value": Vector4(1, 0.96, 0.72, 0.92)
+}
+global_flashlight_pos={
+"type": "vec4",
+"value": Vector4(0, -100, 0, 0)
+}
+global_flashlight_dir={
+"type": "vec4",
+"value": Vector4(0, 0, -1, 0.08244)
+}
+global_cull_params={
+"type": "vec4",
+"value": Vector4(20, 27, 31, 39)
+}
+global_dyn_light_map={
+"type": "sampler2D",
+"value": "res://texture/dyn_light_default.png"
+}
+global_refl_map={
+"type": "sampler2D",
+"value": "res://texture/terrain_refl_map.png"
+}
+global_wet_rtx={
+"type": "float",
+"value": 0.0
+}
+global_dyn_light_active={
+"type": "float",
+"value": 0.0
+}
+global_terrain_normal_height={
+"type": "sampler2D",
+"value": "res://texture/pbr_atlas_full_2048_mips.res"
+}
+global_models_normal_height={
+"type": "sampler2D",
+"value": "res://texture/pbr_atlas_full_2048_mips.res"
+}
+global_normal_mapping_active={
+"type": "float",
+"value": 1.0
+}
+global_swaying_grass_pbr={
+"type": "sampler2D",
+"value": "res://texture/swaying_grass_pbr_packed_mips.res"
+}
+global_dyn_ao_active={
+"type": "float",
+"value": 1.0
+}
+global_dyn_light_bounds={
+"type": "vec4",
+"value": Vector4(-16, -16, 0.03125, 0.03125)
+}
+global_dyn_light_params={
+"type": "vec4",
+"value": Vector4(1, 0.0078125, 0.0113636, 0)
+}
+global_dyn_light_c1={
+"type": "vec4",
+"value": Vector4(-16, -16, 0.03125, 0.03125)
+}
+global_dyn_light_c2={
+"type": "vec4",
+"value": Vector4(-40, -40, 0.0125, 0.0125)
+}
+global_dyn_light_c3={
+"type": "vec4",
+"value": Vector4(-88, -88, 0.00568182, 0.00568182)
+}
+global_sh_sky={
+"type": "color",
+"value": Color(0.4, 0.5, 0.7, 1)
+}
+global_sh_ground={
+"type": "color",
+"value": Color(0.18, 0.22, 0.12, 1)
+}
+global_sh_dir={
+"type": "vec4",
+"value": Vector4(0, 1, 0, 0.35)
+}
+shadow_near_tex={
+"type": "sampler2D",
+"value": "res://texture/dyn_light_default.png"
+}
+shadow_far_tex={
+"type": "sampler2D",
+"value": "res://texture/dyn_light_default.png"
+}
+shadow_near_vp={
+"type": "mat4",
+"value": Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+}
+shadow_far_vp={
+"type": "mat4",
+"value": Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+}
+shadow_params={
+"type": "vec4",
+"value": Vector4(0.001953125, 0.001953125, 0, 52)
+}
+global_tmu_opt={
+"type": "vec4",
+"value": Vector4(0, 999, 999, 0)
+}
+global_campfire_melt={
+"type": "vec4",
+"value": Vector4(-18, 7.795, -20.5, 3.4)
+}
+global_snow_trail_map={
+"type": "sampler2D",
+"value": "res://texture/dyn_light_default.png"
+}
+global_snow_trail_bounds={
+"type": "vec4",
+"value": Vector4(-6, -6, 0.0833333, 0.0833333)
+}
