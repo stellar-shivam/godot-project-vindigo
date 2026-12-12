@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://script/items/item_data.gd" id="1_n4rb5"]
+
+[resource]
+script = ExtResource("1_n4rb5")
+id = 7
+item_name = "Raw Fish"
+description = "Freshly caught woodland river fish. Can be eaten raw or roasted over campfire coals for a succulent meal."
+emoji = "🐟"
+atlas_region_name = ""
+max_stack = 16
+is_tool = false
+tool_slot = -1
+keep_slot_when_empty = false
+is_consumable = true
+food_value = 22.0
+health_value = 5.0
+action_hint = "Eat raw fish or roast at campfire"
+popup_msg = "Ate Raw Fish (+22 Food, +5 HP)."
+ground_pickup_label = "Pickup Raw Fish (E)"

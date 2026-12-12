@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDatabase" load_steps=11 format=3]
+
+[ext_resource type="Resource" path="res://resources/items/item_0_stick_bundle.tres" id="1_ef8je"]
+[ext_resource type="Resource" path="res://resources/items/item_1_harvest_pole.tres" id="2_2s1r4"]
+[ext_resource type="Resource" path="res://resources/items/item_2_water_bucket.tres" id="3_3c7v2"]
+[ext_resource type="Resource" path="res://resources/items/item_3_forest_fruit.tres" id="4_ixj1d"]
+[ext_resource type="Resource" path="res://resources/items/item_4_flashlight.tres" id="5_7liyp"]
+[ext_resource type="Resource" path="res://resources/items/item_5_roasted_fruit.tres" id="6_71ybj"]
+[ext_resource type="Resource" path="res://resources/items/item_6_fishing_rod.tres" id="7_fishrod"]
+[ext_resource type="Resource" path="res://resources/items/item_7_raw_fish.tres" id="8_rawfish"]
+[ext_resource type="Resource" path="res://resources/items/item_8_cooked_fish.tres" id="9_cookfish"]
+[ext_resource type="Script" path="res://script/items/item_database.gd" id="10_y47vy"]
+
+[resource]
+script = ExtResource("10_y47vy")
+items = Array[Resource]([ExtResource("1_ef8je"), ExtResource("2_2s1r4"), ExtResource("3_3c7v2"), ExtResource("4_ixj1d"), ExtResource("5_7liyp"), ExtResource("6_71ybj"), ExtResource("7_fishrod"), ExtResource("8_rawfish"), ExtResource("9_cookfish")])

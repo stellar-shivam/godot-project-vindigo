@@ -1,0 +1,85 @@
+[gd_scene load_steps=8 format=4 uid="uid://dwv740cwnabbo"]
+
+[ext_resource type="Script" uid="uid://2orqf83lce2t" path="res://script/tools/mesh_combiner.gd" id="1_ilckx"]
+[ext_resource type="Shader" path="res://shaders/grass.gdshader" id="2_gsh"]
+
+[sub_resource type="ShaderMaterial" id="StandardMaterial3D_n5mto"]
+shader = ExtResource("2_gsh")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_nptka"]
+_surfaces = [{
+"aabb": AABB(-1, 0, -0.77358425, 2, 1e-05, 1.7735842),
+"format": 34896613377,
+"index_count": 75,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAQADAAQAAwAFAAQABAAFAAYABwAFAAMACAAFAAcACAAHAAkABgAFAAoABgAKAAsACgAFAAwADAAFAA0ADAANAA4ADgANAA8ACgAMABAAEAAMABEAEAARABIACgATAAsACwATABQAFQATAAoAFAATABYAFwATABUAFwAVABgAFgATABkAFgAZABoA"),
+"name": "Material.002",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 27,
+"vertex_data": PackedByteArray("uhwAAKFVAABrEQAAx3IAAAAAAAApUAAAzzkAAO6PAADOJAAAb6kAAORWAACkiAAAgC4AAP//AAC7MQAAhUwAAEVAAADVNAAAfxkAAIEZAACrkgAA7o8AAMHEAAD//wAAlnUAALZ9AADkVgAA1TQAACBvAABCJgAACj0AAKQDAABKqQAAQiYAAJeKAAD4HgAA1cwAAAAAAAAirgAAwJEAAJrJAADLpQAAcrkAAIwtAAD93AAA9XAAADfLAABNOgAAw+4AAK8XAAD8xwAAj2AAAP//AADOUwAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_a2qoj"]
+resource_name = "grass_optimized3_Plane_009"
+_surfaces = [{
+"aabb": AABB(-1, 0, -0.77358425, 2, 1e-05, 1.7735842),
+"attribute_data": PackedByteArray("RCivdUQor3VEKK91RCivdUQor3VEKK91dQy8nkQor3VEKK91RCivdUQor3VUJqmqdQy8nkQor3VEKK91RCivdUQor3VEKK91RCivdUQor3WfJ+V1nyfldZ8n5XWfJ+V1nyfldZ8n5XWfJ+V1nyfldZ8n5XU="),
+"format": 34896613399,
+"index_count": 75,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAQADAAQAAwAFAAQABAAFAAYABwAFAAMACAAFAAcACAAHAAkABgAFAAoABgALAAwACgAFAA0ADQAFAA4ACgANAA8ADQAOABAAEAAOABEADwANABIADwASABMAFAAVAAwADAAVABYAFwAVABQAFgAVABgAGQAVABcAGQAXABoAGAAVABsAGAAbABwA"),
+"material": SubResource("StandardMaterial3D_n5mto"),
+"name": "Material.002",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 29,
+"vertex_data": PackedByteArray("uhwAAKFV/79rEQAAx3L/vwAAAAApUP+/zzkAAO6P/7/OJAAAb6n/v+RWAACkiP+/gC4AAP///7+7MQAAhUz/v0VAAADVNP+/fxkAAIEZ/7+rkgAA7o//v6uSAADuj/+/wcQAAP///7+WdQAAtn3/v+RWAADVNP+/SqkAAEIm/78gbwAAQib/vwo9AACkA/+/l4oAAPge/7/VzAAAAAD/v6uSAADuj/+/Iq4AAMCR/7+ayQAAy6X/v3K5AACMLf+//dwAAPVw/783ywAATTr/v8PuAACvF/+//McAAI9g/7///wAAzlP/v////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_nptka")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_hmm5a"]
+_surfaces = [{
+"aabb": AABB(-1, 0, -0.77358425, 2, 1e-05, 1.7735842),
+"format": 34896613377,
+"index_count": 75,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAQADAAQAAwAFAAQABAAFAAYABwAFAAMACAAFAAcACAAHAAkABgAFAAoABgAKAAsACgAFAAwADAAFAA0ADAANAA4ADgANAA8ACgAMABAAEAAMABEAEAARABIACgATAAsACwATABQAFQATAAoAFAATABYAFwATABUAFwAVABgAFgATABkAFgAZABoA"),
+"name": "Material.002",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 27,
+"vertex_data": PackedByteArray("uhwAAKFVAABrEQAAx3IAAAAAAAApUAAAzzkAAO6PAADOJAAAb6kAAORWAACkiAAAgC4AAP//AAC7MQAAhUwAAEVAAADVNAAAfxkAAIEZAACrkgAA7o8AAMHEAAD//wAAlnUAALZ9AADkVgAA1TQAACBvAABCJgAACj0AAKQDAABKqQAAQiYAAJeKAAD4HgAA1cwAAAAAAAAirgAAwJEAAJrJAADLpQAAcrkAAIwtAAD93AAA9XAAADfLAABNOgAAw+4AAK8XAAD8xwAAj2AAAP//AADOUwAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_amln4"]
+resource_name = "grass_optimized3_Plane_011"
+_surfaces = [{
+"aabb": AABB(-1, 0, -0.77358425, 2, 1e-05, 1.7735842),
+"attribute_data": PackedByteArray("RCivdUQor3VEKK91RCivdUQor3VEKK91dQy8nkQor3VEKK91RCivdUQor3VUJqmqdQy8nkQor3VEKK91RCivdUQor3VEKK91RCivdUQor3WfJ+V1nyfldZ8n5XWfJ+V1nyfldZ8n5XWfJ+V1nyfldZ8n5XU="),
+"format": 34896613399,
+"index_count": 75,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAQADAAQAAwAFAAQABAAFAAYABwAFAAMACAAFAAcACAAHAAkABgAFAAoABgALAAwACgAFAA0ADQAFAA4ACgANAA8ADQAOABAAEAAOABEADwANABIADwASABMAFAAVAAwADAAVABYAFwAVABQAFgAVABgAGQAVABcAGQAXABoAGAAVABsAGAAbABwA"),
+"material": SubResource("StandardMaterial3D_n5mto"),
+"name": "Material.002",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 29,
+"vertex_data": PackedByteArray("uhwAAKFV/79rEQAAx3L/vwAAAAApUP+/zzkAAO6P/7/OJAAAb6n/v+RWAACkiP+/gC4AAP///7+7MQAAhUz/v0VAAADVNP+/fxkAAIEZ/7+rkgAA7o//v6uSAADuj/+/wcQAAP///7+WdQAAtn3/v+RWAADVNP+/SqkAAEIm/78gbwAAQib/vwo9AACkA/+/l4oAAPge/7/VzAAAAAD/v6uSAADuj/+/Iq4AAMCR/7+ayQAAy6X/v3K5AACMLf+//dwAAPVw/783ywAATTr/v8PuAACvF/+//McAAI9g/7///wAAzlP/v////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_hmm5a")
+
+[node name="grass_optimized3" type="Node3D"]
+script = ExtResource("1_ilckx")
+save_path = "res://models/game_ready/grass_optima3.tres"
+
+[node name="Plane_002" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.03040634, 1.0151224, -0.037345886)
+mesh = SubResource("ArrayMesh_a2qoj")
+skeleton = NodePath("")
+
+[node name="Plane_003" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -0.03040634, 1.0151224, -0.037345886)
+mesh = SubResource("ArrayMesh_amln4")
+skeleton = NodePath("")

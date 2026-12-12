@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://script/items/item_data.gd" id="1_i6yif"]
+
+[resource]
+script = ExtResource("1_i6yif")
+id = 2
+item_name = "Water Bucket"
+description = "Iron-bound wooden bucket. Carries fresh water from streams to quench thirst or put out campfires."
+emoji = "🪣"
+atlas_region_name = "hud_bucket"
+is_tool = true
+tool_slot = 2
+action_hint = "Water Bucket (Place on ground or drink)"
+popup_msg = "Equipped Water Bucket (Place on ground or drink)."
+ground_pickup_label = "Pickup Bucket (E)"

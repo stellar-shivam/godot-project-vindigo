@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://script/items/item_data.gd" id="1_n4rb5"]
+
+[resource]
+script = ExtResource("1_n4rb5")
+id = 1
+item_name = "Harvest Pole"
+description = "Long wooden pole with a pronged tip. Used to knock sweet forest fruits down from tall tree canopies."
+emoji = "🏑"
+atlas_region_name = "hud_pole"
+is_tool = true
+tool_slot = 1
+action_hint = "Harvest Pole (Tap trees to dislodge fruits)"
+popup_msg = "Equipped Harvest Pole (Click/Tap trees to dislodge fruits)."
+ground_pickup_label = "Pickup Harvest Pole (E)"

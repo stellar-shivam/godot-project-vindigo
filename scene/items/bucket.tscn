@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://bucket_item_scene"]
+
+[ext_resource type="Script" path="res://script/items/bucket_item.gd" id="1_bkt"]
+[ext_resource type="Material" uid="uid://mat_collectable_shared" path="res://shaders/mat_collectable.tres" id="2_colmat"]
+
+[node name="BucketPickup" type="Node3D"]
+script = ExtResource("1_bkt")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+material_override = ExtResource("2_colmat")
+cast_shadow = 0
+gi_mode = 0

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://script/items/item_data.gd" id="1_1kp7r"]
+
+[resource]
+script = ExtResource("1_1kp7r")
+item_name = "Stick Bundle"
+description = "Dry woodland sticks. Essential fuel for the campfire and crafting basic tools."
+emoji = "🪵"
+atlas_region_name = "hud_stick"
+max_stack = 7
+is_tool = true
+tool_slot = 0
+keep_slot_when_empty = true
+action_hint = "Sticks Bundle (Drop with Q to place on ground)"
+popup_msg = "Equipped Sticks bundle (Use Drop to place on ground)."
+ground_pickup_label = "Pickup Sticks (E)"

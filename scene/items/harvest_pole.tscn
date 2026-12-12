@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://harvest_pole_item_scene"]
+
+[ext_resource type="Script" path="res://script/items/harvest_pole.gd" id="1_pole"]
+[ext_resource type="Material" uid="uid://mat_collectable_shared" path="res://shaders/mat_collectable.tres" id="2_colmat"]
+[ext_resource type="ArrayMesh" uid="uid://b15b03dxcs8b" path="res://models/game_ready/stick_onhand.tres" id="3_mesh"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_pole"]
+height = 3.2
+radius = 0.45
+
+[node name="HarvestPolePickup" type="Area3D"]
+script = ExtResource("1_pole")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CylinderShape3D_pole")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.2, 0, 0, 0, 2.5, 0, 0, 0, 1.2, 0, 0, 0)
+material_override = ExtResource("2_colmat")
+mesh = ExtResource("3_mesh")

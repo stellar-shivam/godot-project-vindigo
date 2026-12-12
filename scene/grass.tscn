@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3 uid="uid://cw4fa2i0xtoxk"]
+
+[ext_resource type="Shader" uid="uid://c5s00ldse3b1y" path="res://shaders/grass.gdshader" id="1_ajbvi"]
+[ext_resource type="Texture2D" uid="uid://deu58xrp374tr" path="res://texture/Grass_bill.png" id="2_ed4ba"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ed4ba"]
+render_priority = 0
+shader = ExtResource("1_ajbvi")
+shader_parameter/albedo_texture = ExtResource("2_ed4ba")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ild2w"]
+render_priority = 0
+shader = ExtResource("1_ajbvi")
+shader_parameter/albedo_texture = ExtResource("2_ed4ba")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ed4ba"]
+material = SubResource("ShaderMaterial_ild2w")
+size = Vector2(1, 1)
+
+[node name="Grass" type="Node3D"]
+
+[node name="Plane1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.026310444, 0.3243422, 0)
+material_override = SubResource("ShaderMaterial_ed4ba")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_ed4ba")
+
+[node name="Plane2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.3113416e-07, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, 1.3113416e-07, -5.7320566e-15, 0, 0.3243422, 0.010115147)
+material_override = SubResource("ShaderMaterial_ed4ba")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_ed4ba")

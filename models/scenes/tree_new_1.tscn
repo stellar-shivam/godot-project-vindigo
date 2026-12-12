@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://b4j1cp2e26136"]
+
+[ext_resource type="PackedScene" uid="uid://cyb5em0yypid0" path="res://models/glbs/tree_new1.glb" id="1_dyn3q"]
+[ext_resource type="Script" uid="uid://2orqf83lce2t" path="res://script/tools/mesh_combiner.gd" id="2_v5d2b"]
+
+[node name="tree_new1" instance=ExtResource("1_dyn3q")]
+script = ExtResource("2_v5d2b")
+save_path = "res://models/game_ready/tree_new.tres"

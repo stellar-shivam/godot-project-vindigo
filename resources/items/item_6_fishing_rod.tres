@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://script/items/item_data.gd" id="1_n4rb5"]
+
+[resource]
+script = ExtResource("1_n4rb5")
+id = 6
+item_name = "Fishing Rod"
+description = "Flexible bamboo fishing rod with spinning reel and line guide eyelets. Cast near lakes and ponds to catch river trout and golden perch."
+emoji = "🎣"
+atlas_region_name = ""
+max_stack = 1
+is_tool = true
+tool_slot = 3
+keep_slot_when_empty = true
+is_consumable = false
+food_value = 0.0
+health_value = 0.0
+action_hint = "Fishing Rod (Face water to cast line)"
+popup_msg = "Equipped Fishing Rod (Face water and tap Cast Line)."
+ground_pickup_label = "Pickup Fishing Rod (E)"

@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://tree_fruit_scene"]
+
+[ext_resource type="Script" path="res://script/world/tree_fruit.gd" id="1_fruit"]
+[ext_resource type="Material" uid="uid://mat_collectable_shared" path="res://shaders/mat_collectable.tres" id="2_colmat"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_fruit"]
+radius = 0.34
+height = 0.68
+radial_segments = 8
+rings = 4
+
+[node name="TreeFruits" type="MultiMeshInstance3D" groups=["fruit"]]
+material_override = ExtResource("2_colmat")
+cast_shadow = 0
+gi_mode = 0
+script = ExtResource("1_fruit")
+base_mesh = SubResource("SphereMesh_fruit")
